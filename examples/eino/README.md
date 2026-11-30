@@ -6,7 +6,7 @@ Original AI-assisted MIT application code maintained by SocialMediaScraper. It r
 
 ## Install and check
 
-Requires Go 1.24.4+; the actual compiler is recorded in the workflow. From this directory:
+Requires Go 1.24.4+; actually verified on Ubuntu linux/amd64 with Go 1.26.11 and Go 1.27.4. The workflow selects the Go 1.26 branch. From this directory:
 
 ```sh
 go mod tidy
@@ -14,7 +14,7 @@ go test -race -count=1 -v ./...
 go vet ./...
 ```
 
-Dependencies are pinned to `github.com/cloudwego/eino v0.9.23` and the published `github.com/aistudio12/socialmediascraper-go-planner v0.1.0`. Module setup needs network access. The separate **Eino ToolsNode preview example** workflow compiles a race-enabled test binary, then runs it in an isolated Linux network namespace without an external network interface. That test environment is not a production sandbox or a connection-attempt counter. Check the actual run before asserting success.
+Dependencies are pinned to `github.com/cloudwego/eino v0.9.23` and the published `github.com/aistudio12/socialmediascraper-go-planner v0.1.0`. Module setup needs network access. The separate **Eino ToolsNode preview example** workflow compiles a race-enabled test binary, then runs it in an isolated Linux network namespace without an external network interface. That test environment is not a production sandbox or a connection-attempt counter. [Go 1.26.11 run](https://github.com/aistudio12/socialmediascraper-go-planner/actions/runs/46520947175/job/142209240607) and [Go 1.27.4 run](https://github.com/aistudio12/socialmediascraper-go-planner/actions/runs/46519951809/job/142205709321) both passed five top-level tests and fifteen nested cases with race instrumentation, plus go vet, ending with `EINO_NAMESPACE_CHECKS_OK`. Go 1.27.4 emitted a Sonic/ast warning and fell back to encoding/json; the Go 1.26.11 run did not emit that fallback warning. No performance or optimized-codec benchmark is claimed. The three Go source files and resolved go.mod/go.sum are byte-identical in both preserved CI artifacts. GitHub also reported Node20 action migration.
 
 ## Actual SDK path
 
