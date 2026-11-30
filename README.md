@@ -12,7 +12,7 @@ Requires Go 1.22+:
 go get github.com/aistudio12/socialmediascraper-go-planner@v0.1.0
 ```
 
-This repository is being validated before its first tagged publication. Check the tagged release and pkg.go.dev before using that version; runtime validation and registry acceptance are not claimed yet.
+Version v0.1.0 is an initial, experimental four-operation planner. The API can change in later versions; pin a version in your own project.
 
 ## A first synthetic preview
 
@@ -93,7 +93,7 @@ go test -race -count=1 -v ./...
 go vet ./...
 ```
 
-Tests cover four operation routes, required alternatives, query escaping, explicit false versus omission, enums, page cursors, idempotency boundaries, optional price-pin validation, independent header maps and the executable Go documentation example. Runtime results will be linked after actual cloud CI succeeds; source preparation alone is not a passing test.
+Tests cover four operation routes, required alternatives, query escaping, explicit false versus omission, enums, page cursors, idempotency boundaries, optional price-pin validation, independent header maps and the executable Go documentation example. The [actual Ubuntu CI run](https://github.com/aistudio12/socialmediascraper-go-planner/actions/runs/46500467598) passed source formatting, module consistency, `go test -race` and `go vet` on Go 1.27.4. The tested runtime source commit is `982b89fffd7f004c7d83669d4151b68d6ba8b4c0`. No social-data request or paid API call was made. Later README/CI-only changes do not change the tested planner code. The manual CI job also contains a fresh-consumer registry-install check, which is only run after the tagged version is available.
 
 The source was formatted using the official Go Playground's normal Format control. No Share button or published Playground snippet was created as part of formatting.
 
