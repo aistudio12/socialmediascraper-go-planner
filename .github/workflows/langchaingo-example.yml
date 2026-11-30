@@ -1,0 +1,36 @@
+name: LangChainGo strict preview example
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Resolve pinned modules and compile race-enabled test binary
+        working-directory: examples/langchaingo
+        run: |
+          go version
+          go mod tidy
+          gofmt -w *.go
+          go vet ./...
+          go test -race -c -o /tmp/preview-checks.test .
+      - name: Run real Tool interface checks without an external network interface
+        run: |
+          sudo unshare --net /tmp/preview-checks.test -test.v
+          echo NETWORK_NAMESPACE_CHECKS_OK
+      - name: Preserve formatted source and generated checksums
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: langchaingo-example-source
+          path: |
+            examples/langchaingo/*.go
+            examples/langchaingo/go.mod
+            examples/langchaingo/go.sum
