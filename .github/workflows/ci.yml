@@ -1,0 +1,26 @@
+name: Go offline request planner
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Version and formatting
+        run: |
+          go version
+          test -z "$(gofmt -l *.go)"
+          go mod tidy
+          git diff --exit-code -- go.mod
+      - name: Test and race check
+        run: go test -race -count=1 -v ./...
+      - name: Vet
+        run: go vet ./...
