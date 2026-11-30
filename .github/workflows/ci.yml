@@ -24,3 +24,26 @@ jobs:
         run: go test -race -count=1 -v ./...
       - name: Vet
         run: go vet ./...
+      - name: Fresh consumer install from official Go proxy
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          task_consumer_dir=$(mktemp -d)
+          cd "$task_consumer_dir"
+          go mod init example.invalid/offline-consumer
+          GOPROXY=https://proxy.golang.org go get github.com/aistudio12/socialmediascraper-go-planner@v0.1.0
+          cat > main.go <<'GO'
+          package main
+          import (
+              "fmt"
+              socialplan "github.com/aistudio12/socialmediascraper-go-planner"
+          )
+          func main() {
+              p, err := socialplan.YouTubeProfile(
+                  socialplan.YouTubeProfileInput{ChannelID: "UC_SYNTHETIC_EXAMPLE"},
+                  socialplan.Options{IdempotencyKey: "synthetic-consumer-001"},
+              )
+              if err != nil { panic(err) }
+              fmt.Println("REGISTRY_CONSUMER_OK", p.OperationID, p.URL)
+          }
+          GO
+          GOPROXY=off go run .
