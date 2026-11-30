@@ -6,7 +6,7 @@ An original, AI-assisted MIT application example. It adapts the published four-o
 
 ## Build and check
 
-Use Go 1.24.4+ (the actual verified version is recorded in the workflow), then from this directory:
+Requires Go 1.24.4+; this example was actually verified with Go 1.27.4 on linux/amd64, then from this directory:
 
 ```sh
 go mod tidy
@@ -14,7 +14,7 @@ go test -race -count=1 -v ./...
 go vet ./...
 ```
 
-The module pins `github.com/tmc/langchaingo v0.1.15` and `github.com/aistudio12/socialmediascraper-go-planner v0.1.0`. Module setup needs network access; runtime previews need no account or key. The separate **LangChainGo strict preview example** workflow resolves dependencies, compiles a race-enabled test binary, then runs that binary in an isolated Linux network namespace without an external network interface. That is a specific test environment, not a production sandbox, and does not measure attempted connections. Do not infer a successful run before checking the workflow result.
+The module pins `github.com/tmc/langchaingo v0.1.15` and `github.com/aistudio12/socialmediascraper-go-planner v0.1.0`. Module setup needs network access; runtime previews need no account or key. The separate **LangChainGo strict preview example** workflow resolves dependencies, compiles a race-enabled test binary, then runs that binary in an isolated Linux network namespace without an external network interface. That is a specific test environment, not a production sandbox, and does not measure attempted connections. The [actual public run](https://github.com/aistudio12/socialmediascraper-go-planner/actions/runs/46517395590/job/142196629644) passed four top-level tests, twenty nested cases and one Go example test, with the race detector enabled, followed by `NETWORK_NAMESPACE_CHECKS_OK`. The two Go source files were already byte-for-byte gofmt-stable; committed `go.mod` and `go.sum` match the generated metadata preserved in that successful run. GitHub emitted a Node20-action migration warning; no source test failure was suppressed.
 
 ## Call the actual SDK interface
 
